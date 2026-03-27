@@ -47,8 +47,8 @@ Runs the model on validation data and collects top-activating examples, logit le
 
 ```bash
 python -m analysis.features.collect_feature_activations \
-    --model_path nathu0/transcoder-adapters-R1-Distill-Qwen-7B-l1w0.001-l0-1.4 \
-    --val_data hf://nathu0/transcoder-adapters-openthoughts3-stratified-55k/data/val.jsonl \
+    --model_path anonymous/transcoder-adapters-R1-Distill-Qwen-7B-l1w0.001-l0-1.4 \
+    --val_data hf://anonymous/transcoder-adapters-openthoughts3-stratified-55k/data/val.jsonl \
     --output_dir ./feature_data
 ```
 
@@ -91,9 +91,9 @@ Attribution graphs show how features influence each other and the model's output
 
 ```bash
 python -m analysis.attribution.run_attribution \
-    --checkpoint nathu0/transcoder-adapters-R1-Distill-Qwen-7B-l1w0.001-l0-1.4 \
+    --checkpoint anonymous/transcoder-adapters-R1-Distill-Qwen-7B-l1w0.001-l0-1.4 \
     --run_name r1_l0_1p4 \
-    --scan nathu0/transcoder-adapters-R1-Distill-Qwen-7B-l1w0.001-l0-1.4 \
+    --scan anonymous/transcoder-adapters-R1-Distill-Qwen-7B-l1w0.001-l0-1.4 \
     --prompts /path/to/prompts/ \
     --output_dir ./graph_files
 ```
@@ -136,6 +136,6 @@ Open `http://localhost:8042`. Click any feature node to load its activation exam
 
 | Resource | Location |
 |----------|----------|
-| Packed features (l1w0.001) | `features/` folder in [model repo](https://huggingface.co/nathu0/transcoder-adapters-R1-Distill-Qwen-7B-l1w0.001-l0-1.4) |
+| Packed features (l1w0.001) | `features/` folder in model repo (redacted for review) |
 | Feature classifications | `feature_classifications.json` in model repo |
 | Pre-built attribution graphs | TODO |

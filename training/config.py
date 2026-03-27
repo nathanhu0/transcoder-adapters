@@ -56,8 +56,8 @@ class ExperimentConfig:
 
     # Data settings
     max_seq_length: int = 10000
-    data_path: str = "/nlp/scr/nathu/sparse-adaptation/data/openthoughts/stratified_n55000_t10000_s42_train.jsonl"
-    val_data_path: Optional[str] = "/nlp/scr/nathu/sparse-adaptation/data/openthoughts/stratified_n55000_t10000_s42_val.jsonl"
+    data_path: str = "/path/to/data/openthoughts/stratified_n55000_t10000_s42_train.jsonl"
+    val_data_path: Optional[str] = "/path/to/data/openthoughts/stratified_n55000_t10000_s42_val.jsonl"
     data_format: str = "deepseek"
     truncate: bool = True
     loss_on_prompt: bool = True
@@ -162,7 +162,7 @@ def _finalize_config(config: ExperimentConfig) -> ExperimentConfig:
     if config.output_dir is None:
         from datetime import datetime
         date_str = datetime.now().strftime("%Y-%m-%d_%H%M")
-        config.output_dir = f"/nlp/scr/nathu/sparse-adaptation/checkpoints/{config.wandb_run_name}_{date_str}"
+        config.output_dir = f"/path/to/checkpoints/{config.wandb_run_name}_{date_str}"
 
     return config
 

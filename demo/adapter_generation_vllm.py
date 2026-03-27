@@ -10,7 +10,7 @@ register_vllm_transcoder()
 from vllm import LLM, SamplingParams
 
 #%% Load model
-MODEL = "nathu0/transcoder-adapters-R1-Distill-Qwen-7B-l1w0.001-l0-1.4"
+MODEL = "anonymous/transcoder-adapters-R1-Distill-Qwen-7B-l1w0.001-l0-1.4"
 
 llm = LLM(model=MODEL, trust_remote_code=True, dtype="bfloat16")
 

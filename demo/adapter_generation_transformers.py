@@ -9,7 +9,7 @@ from transformers import AutoTokenizer
 from models.qwen2_transcoder import Qwen2ForCausalLMWithTranscoder
 
 #%% Load model and tokenizer
-MODEL = "nathu0/transcoder-adapters-R1-Distill-Qwen-7B-l1w0.001-l0-1.4"
+MODEL = "anonymous/transcoder-adapters-R1-Distill-Qwen-7B-l1w0.001-l0-1.4"
 
 tokenizer = AutoTokenizer.from_pretrained("deepseek-ai/DeepSeek-R1-Distill-Qwen-7B", trust_remote_code=True)
 tokenizer.pad_token = tokenizer.eos_token

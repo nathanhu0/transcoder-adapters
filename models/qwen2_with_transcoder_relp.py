@@ -493,7 +493,7 @@ class Qwen2ForCausalLMWithTranscoderRelP(nn.Module):
 
         Args:
             path: Local directory, local file, or HF repo ID
-                  (e.g. "nathu0/transcoder-adapters-R1-Distill-Qwen-7B-l1w0.001-l0-1.4")
+                  (e.g. "anonymous/transcoder-adapters-R1-Distill-Qwen-7B-l1w0.001-l0-1.4")
         """
         from transformers import AutoConfig
         import os

@@ -7,8 +7,8 @@ Outputs per-feature JSONs compatible with the circuit-tracer frontend.
 
 Usage:
     python -m analysis.features.collect_feature_activations \
-        --model_path nathu0/transcoder-adapters-R1-Distill-Qwen-7B-l1w0.001-l0-1.4 \
-        --val_data hf://nathu0/transcoder-adapters-openthoughts3-stratified-55k/data/val.jsonl \
+        --model_path anonymous/transcoder-adapters-R1-Distill-Qwen-7B-l1w0.001-l0-1.4 \
+        --val_data hf://anonymous/transcoder-adapters-openthoughts3-stratified-55k/data/val.jsonl \
         --output_dir ./feature_data
 
 Output:

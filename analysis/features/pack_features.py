@@ -3,17 +3,17 @@ Pack per-feature JSON files into circuit-tracer binary format.
 
 Converts a directory of {cantor_id}.json files into layer_*.bin files
 with a compressed index, compatible with the circuit-tracer frontend.
-See /nlp/u/nathu/circuit-tracer/docs/packed_feature_spec.md for format details.
+See the circuit-tracer docs for packed_feature_spec.md for format details.
 
 Usage:
     python -m analysis.features.pack_features \
-        --feature_dir /nlp/scr/nathu/sparse-adaptation/circuit_tracing/r1_distil_7b_tc8192_decb_l1w0.001_tarbb_lb2.0_ln1_lr8e-04_bs1_2025-12-29_1408/features \
-        --output_dir /nlp/scr/nathu/sparse-adaptation/circuit_tracing/r1_distil_7b_tc8192_decb_l1w0.001_tarbb_lb2.0_ln1_lr8e-04_bs1_2025-12-29_1408/packed_features \
+        --feature_dir /path/to/circuit_tracing/r1_distil_7b_tc8192_decb_l1w0.001_tarbb_lb2.0_ln1_lr8e-04_bs1_2025-12-29_1408/features \
+        --output_dir /path/to/circuit_tracing/r1_distil_7b_tc8192_decb_l1w0.001_tarbb_lb2.0_ln1_lr8e-04_bs1_2025-12-29_1408/packed_features \
         --n_layers 28 \
         --n_features 8192
 
 and to upload to hf:
-    huggingface-cli upload nathu0/transcoder-adapters-R1-Distill-Qwen-7B-l1w0.001-l0-1.4 path/to/packed_features features --repo-type model
+    huggingface-cli upload anonymous/transcoder-adapters-R1-Distill-Qwen-7B-l1w0.001-l0-1.4 path/to/packed_features features --repo-type model
 
 """
 

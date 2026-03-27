@@ -1,20 +1,22 @@
 # Transcoder Adapters for Reasoning-Model Diffing
 
-Code for training, analyzing, and serving transcoder adapters, as described in [Transcoder Adapters for Reasoning-Model Diffing](https://transcoder-adapters.github.io/).
+Code for training, analyzing, and serving transcoder adapters.
 
 Transcoder adapters learn an interpretable approximation of the difference in MLP computation before and after fine-tuning. Each transformer layer's MLP is extended with a sparse parallel branch: `output = original_mlp(x) + dec(relu(enc(x)))`. Only the adapter parameters are trained; the base model is frozen.
 
 ## Pretrained Checkpoints
 
+Pretrained checkpoints and datasets have been redacted for anonymous review and will be released publicly upon publication.
+
 Five checkpoints trained on DeepSeek-R1-Distill-Qwen-7B with different L1 sparsity weights:
 
 | L1 Weight | Val L0 | HuggingFace |
 |-----------|--------|-------------|
-| 0.01      | 10.3   | [nathu0/transcoder-adapters-R1-Distill-Qwen-7B-l1w0.01-l0-10.3](https://huggingface.co/nathu0/transcoder-adapters-R1-Distill-Qwen-7B-l1w0.01-l0-10.3) |
-| 0.003     | 4.3    | [nathu0/transcoder-adapters-R1-Distill-Qwen-7B-l1w0.003-l0-4.3](https://huggingface.co/nathu0/transcoder-adapters-R1-Distill-Qwen-7B-l1w0.003-l0-4.3) |
-| 0.001     | 1.4    | [nathu0/transcoder-adapters-R1-Distill-Qwen-7B-l1w0.001-l0-1.4](https://huggingface.co/nathu0/transcoder-adapters-R1-Distill-Qwen-7B-l1w0.001-l0-1.4) |
-| 0.0003    | 0.4    | [nathu0/transcoder-adapters-R1-Distill-Qwen-7B-l1w0.0003-l0-0.4](https://huggingface.co/nathu0/transcoder-adapters-R1-Distill-Qwen-7B-l1w0.0003-l0-0.4) |
-| 0.0001    | 0.1    | [nathu0/transcoder-adapters-R1-Distill-Qwen-7B-l1w0.0001-l0-0.1](https://huggingface.co/nathu0/transcoder-adapters-R1-Distill-Qwen-7B-l1w0.0001-l0-0.1) |
+| 0.01      | 10.3   | anonymous/transcoder-adapters-R1-Distill-Qwen-7B-l1w0.01-l0-10.3 |
+| 0.003     | 4.3    | anonymous/transcoder-adapters-R1-Distill-Qwen-7B-l1w0.003-l0-4.3 |
+| 0.001     | 1.4    | anonymous/transcoder-adapters-R1-Distill-Qwen-7B-l1w0.001-l0-1.4 |
+| 0.0003    | 0.4    | anonymous/transcoder-adapters-R1-Distill-Qwen-7B-l1w0.0003-l0-0.4 |
+| 0.0001    | 0.1    | anonymous/transcoder-adapters-R1-Distill-Qwen-7B-l1w0.0001-l0-0.1 |
 
 Load with the custom model class (not compatible with AutoModel):
 
@@ -22,7 +24,7 @@ Load with the custom model class (not compatible with AutoModel):
 from models.qwen2_transcoder import Qwen2ForCausalLMWithTranscoder
 
 model = Qwen2ForCausalLMWithTranscoder.from_pretrained(
-    "nathu0/transcoder-adapters-R1-Distill-Qwen-7B-l1w0.001-l0-1.4",
+    "anonymous/transcoder-adapters-R1-Distill-Qwen-7B-l1w0.001-l0-1.4",
     torch_dtype=torch.bfloat16, device_map="auto",
 )
 ```
@@ -59,7 +61,7 @@ Checkpoints are saved as standard HuggingFace format via `model.save_pretrained(
 
 Training uses a stratified subset of [OpenThoughts3-1.2M](https://huggingface.co/datasets/open-thoughts/OpenThoughts3-1.2M) (70% math, 20% code, 10% science), filtered for complete reasoning traces under 10k tokens.
 
-- **Pre-built splits**: [nathu0/transcoder-adapters-openthoughts3-stratified-55k](https://huggingface.co/datasets/nathu0/transcoder-adapters-openthoughts3-stratified-55k) (49,952 train / 4,996 val)
+- **Pre-built splits**: anonymous/transcoder-adapters-openthoughts3-stratified-55k (49,952 train / 4,996 val)
 - **Reproduction script**: `misc_scripts/filter_openthoughts_stratified.py`
 
 ## Analysis
@@ -74,18 +76,3 @@ For feature activation collection, classification, auto-interp, and attribution 
 - `demo/` — Example scripts for generation with adapters on/off (transformers and vLLM)
 - `misc_scripts/` — Dataset filtering, hybrid model creation
 
-## Citing
-
-If transcoder adapters or this repository is useful in your own research, you can use the following BibTeX entry:
-
-```
-@misc{hu2026transcoderadaptersreasoningmodeldiffing,
-  title={Transcoder Adapters for Reasoning-Model Diffing},
-  author={Nathan Hu and Jake Ward and Thomas Icard and Christopher Potts},
-  year={2026},
-  eprint={2602.20904},
-  archivePrefix={arXiv},
-  primaryClass={cs.LG},
-  url={https://arxiv.org/abs/2602.20904},
-}
-```

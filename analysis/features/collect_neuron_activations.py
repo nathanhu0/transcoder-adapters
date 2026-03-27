@@ -8,7 +8,7 @@ Outputs per-neuron JSONs in the same circuit-tracer format as feature collection
 Usage:
     python -m analysis.features.collect_neuron_activations \
         --model_path deepseek-ai/DeepSeek-R1-Distill-Qwen-7B \
-        --val_data hf://nathu0/transcoder-adapters-openthoughts3-stratified-55k/data/val.jsonl \
+        --val_data hf://anonymous/transcoder-adapters-openthoughts3-stratified-55k/data/val.jsonl \
         --output_dir ./neuron_data
 
 Key differences from collect_feature_activations.py:
